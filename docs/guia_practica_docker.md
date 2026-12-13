@@ -217,35 +217,17 @@ una imagen propia. Se guarda normalmente en la raíz del proyecto.
 
 ### Instrucciones principales
 
-  -----------------------------------------------------------------------
-  Instrucción                         Función
-  ----------------------------------- -----------------------------------
-  `FROM`                              Selecciona la imagen base.
-
-  `WORKDIR`                           Define el directorio de trabajo.
-
-  `COPY`                              Copia archivos desde el contexto de
-                                      construcción.
-
-  `ADD`                               Copia archivos y admite algunas
-                                      funciones adicionales; normalmente
-                                      se prefiere `COPY`.
-
-  `RUN`                               Ejecuta comandos durante la
-                                      construcción.
-
-  `ENV`                               Define variables de entorno.
-
-  `EXPOSE`                            Documenta el puerto que usa la
-                                      aplicación. No publica el puerto
-                                      por sí solo.
-
-  `CMD`                               Define el comando predeterminado
-                                      del contenedor.
-
-  `ENTRYPOINT`                        Define el ejecutable principal del
-                                      contenedor.
-  -----------------------------------------------------------------------
+| Instrucción  | Función                                                                                |
+| ------------ | -------------------------------------------------------------------------------------- |
+| `FROM`       | Selecciona la imagen base.                                                             |
+| `WORKDIR`    | Define el directorio de trabajo.                                                       |
+| `COPY`       | Copia archivos desde el contexto de construcción.                                      |
+| `ADD`        | Copia archivos y admite algunas funciones adicionales; normalmente se prefiere `COPY`. |
+| `RUN`        | Ejecuta comandos durante la construcción.                                              |
+| `ENV`        | Define variables de entorno.                                                           |
+| `EXPOSE`     | Documenta el puerto que usa la aplicación. No publica el puerto por sí solo.           |
+| `CMD`        | Define el comando predeterminado del contenedor.                                       |
+| `ENTRYPOINT` | Define el ejecutable principal del contenedor.                                         |
 
 ### Ejemplo: crear un Apache personalizado
 
@@ -1004,48 +986,48 @@ enseñar como proyecto de aprendizaje de administración de sistemas.
 
 ## 13. Chuleta de comandos
 
-| Acción                        | Comando                           |
-|-------------------------------|-----------------------------------|
-| Descargar imagen              | `docker pull imagen`              |
-| Listar imágenes               | `docker images`                  |
-| Construir imagen              | `docker build -t nombre:tag .`    |
-| Ejecutar contenedor           | `docker run imagen`               |
-| Ejecutar en segundo plano     | `docker run -d imagen`            |
-| Publicar puerto               | `docker run -p 8080:80 imagen`    |
-| Listar activos                | `docker ps`                       |
-| Listar todos                  | `docker ps -a`                    |
-| Ver logs                      | `docker logs contenedor`          |
-| Entrar al contenedor          | `docker exec -it contenedor sh`   |
-| Detener                       | `docker stop contenedor`          |
-| Iniciar                       | `docker start contenedor`         |
-| Eliminar contenedor           | `docker rm contenedor`            |
-| Eliminar imagen               | `docker rmi imagen`               |
-| Ver volúmenes                 | `docker volume ls`                |
-| Ver redes                     | `docker network ls`               |
-| Ver uso de recursos           | `docker stats`                    |
-| Arrancar Compose              | `docker compose up -d`             |
-| Construir y arrancar Compose  | `docker compose up -d --build`    |
-| Ver servicios Compose         | `docker compose ps`                |
-| Ver logs Compose              | `docker compose logs -f`           |
-| Detener Compose               | `docker compose down`              |
+| Acción                       | Comando                         |
+| ---------------------------- | ------------------------------- |
+| Descargar imagen             | `docker pull imagen`            |
+| Listar imágenes              | `docker images`                 |
+| Construir imagen             | `docker build -t nombre:tag .`  |
+| Ejecutar contenedor          | `docker run imagen`             |
+| Ejecutar en segundo plano    | `docker run -d imagen`          |
+| Publicar puerto              | `docker run -p 8080:80 imagen`  |
+| Listar activos               | `docker ps`                     |
+| Listar todos                 | `docker ps -a`                  |
+| Ver logs                     | `docker logs contenedor`        |
+| Entrar al contenedor         | `docker exec -it contenedor sh` |
+| Detener                      | `docker stop contenedor`        |
+| Iniciar                      | `docker start contenedor`       |
+| Eliminar contenedor          | `docker rm contenedor`          |
+| Eliminar imagen              | `docker rmi imagen`             |
+| Ver volúmenes                | `docker volume ls`              |
+| Ver redes                    | `docker network ls`             |
+| Ver uso de recursos          | `docker stats`                  |
+| Arrancar Compose             | `docker compose up -d`          |
+| Construir y arrancar Compose | `docker compose up -d --build`  |
+| Ver servicios Compose        | `docker compose ps`             |
+| Ver logs Compose             | `docker compose logs -f`        |
+| Detener Compose              | `docker compose down`           |
 
 ------------------------------------------------------------------------
 
 ## 14. Glosario
 
-| Término               | Definición                                          |
-|-----------------------|-----------------------------------------------------|
-| Imagen                | Plantilla utilizada para crear contenedores.        |
-| Contenedor            | Instancia ejecutable de una imagen.                  |
-| Dockerfile            | Archivo de instrucciones para construir una imagen. |
-| Build                 | Proceso de construcción de una imagen.               |
-| Registry              | Servicio de almacenamiento y distribución de imágenes. |
-| Tag                   | Etiqueta que identifica una versión o variante de imagen. |
-| Contexto de build     | Archivos disponibles para el proceso de construcción. |
-| Volumen               | Almacenamiento persistente administrado por Docker.  |
-| Bind mount            | Montaje de una ruta del host dentro del contenedor.  |
-| Bridge                | Tipo de red que permite conectar contenedores.       |
-| Compose               | Herramienta para definir y administrar aplicaciones multicontenedor. |
-| Healthcheck           | Comprobación del estado de un servicio.              |
-| Multi-stage build     | Construcción con varias etapas para separar compilación y ejecución. |
-| Reverse proxy         | Servidor que recibe peticiones y las dirige a otros servicios. |
+| Término           | Definición                                                           |
+| ----------------- | -------------------------------------------------------------------- |
+| Imagen            | Plantilla utilizada para crear contenedores.                         |
+| Contenedor        | Instancia ejecutable de una imagen.                                  |
+| Dockerfile        | Archivo de instrucciones para construir una imagen.                  |
+| Build             | Proceso de construcción de una imagen.                               |
+| Registry          | Servicio de almacenamiento y distribución de imágenes.               |
+| Tag               | Etiqueta que identifica una versión o variante de imagen.            |
+| Contexto de build | Archivos disponibles para el proceso de construcción.                |
+| Volumen           | Almacenamiento persistente administrado por Docker.                  |
+| Bind mount        | Montaje de una ruta del host dentro del contenedor.                  |
+| Bridge            | Tipo de red que permite conectar contenedores.                       |
+| Compose           | Herramienta para definir y administrar aplicaciones multicontenedor. |
+| Healthcheck       | Comprobación del estado de un servicio.                              |
+| Multi-stage build | Construcción con varias etapas para separar compilación y ejecución. |
+| Reverse proxy     | Servidor que recibe peticiones y las dirige a otros servicios.       |

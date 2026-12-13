@@ -47,15 +47,15 @@ más adelante.
 Un sistema Linux reúne varias capas. No es necesario aprenderlas de memoria;
 este esquema ayuda a entender qué hace cada una:
 
-| Parte | Para qué sirve | Ejemplos |
-| --- | --- | --- |
-| Hardware | Componentes físicos del equipo | Procesador, memoria, pantalla, disco |
-| Núcleo (*kernel*) | Comunica los programas con el hardware y reparte recursos | Linux |
-| Controladores (*drivers*) | Ayudan al núcleo a manejar dispositivos; son instrucciones específicas para cada pieza | Gráficos, Wi-Fi, sonido |
-| Bibliotecas y servicios | Funciones que reutilizan programas y tareas que funcionan en segundo plano | Audio, red, inicio de sesión |
-| Shell (intérprete de órdenes) | Lee e interpreta las órdenes escritas en la terminal | Bash, Zsh |
-| Entorno de escritorio | Muestra ventanas, paneles, menús y ajustes | GNOME, KDE Plasma, Xfce |
-| Aplicaciones | Programas que usa la persona | Navegador, editor, reproductor |
+| Parte                         | Para qué sirve                                                                         | Ejemplos                             |
+| ----------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------ |
+| Hardware                      | Componentes físicos del equipo                                                         | Procesador, memoria, pantalla, disco |
+| Núcleo (*kernel*)             | Comunica los programas con el hardware y reparte recursos                              | Linux                                |
+| Controladores (*drivers*)     | Ayudan al núcleo a manejar dispositivos; son instrucciones específicas para cada pieza | Gráficos, Wi-Fi, sonido              |
+| Bibliotecas y servicios       | Funciones que reutilizan programas y tareas que funcionan en segundo plano             | Audio, red, inicio de sesión         |
+| Shell (intérprete de órdenes) | Lee e interpreta las órdenes escritas en la terminal                                   | Bash, Zsh                            |
+| Entorno de escritorio         | Muestra ventanas, paneles, menús y ajustes                                             | GNOME, KDE Plasma, Xfce              |
+| Aplicaciones                  | Programas que usa la persona                                                           | Navegador, editor, reproductor       |
 
 Al encender el equipo, un **cargador de arranque** (programa que prepara el
 inicio del sistema) inicia el núcleo. Después se ponen en marcha **servicios**
@@ -95,13 +95,13 @@ gráfica o desde la terminal.
 
 Algunos ejemplos conocidos:
 
-| Distribución | Enfoque general |
-| --- | --- |
-| Ubuntu | Uso general, documentación amplia y versiones con soporte prolongado |
-| Linux Mint | Escritorio familiar y sencillo para empezar |
-| Fedora | Tecnologías recientes y herramientas de software libre |
-| Debian | Estabilidad y amplia selección de paquetes |
-| Arch Linux | Distribución flexible, con instalación y configuración que suelen requerir más trabajo manual |
+| Distribución | Enfoque general                                                                               |
+| ------------ | --------------------------------------------------------------------------------------------- |
+| Ubuntu       | Uso general, documentación amplia y versiones con soporte prolongado                          |
+| Linux Mint   | Escritorio familiar y sencillo para empezar                                                   |
+| Fedora       | Tecnologías recientes y herramientas de software libre                                        |
+| Debian       | Estabilidad y amplia selección de paquetes                                                    |
+| Arch Linux   | Distribución flexible, con instalación y configuración que suelen requerir más trabajo manual |
 
 No existe una distribución mejor para todas las personas. Para empezar,
 conviene elegir una con documentación clara y probarla primero en un equipo
@@ -133,35 +133,35 @@ o borrar archivos.
 
 ### Comandos generales
 
-| Comando | Para qué sirve | Cómo se usa |
-| --- | --- | --- |
-| `pwd` | Muestra la carpeta actual | `pwd` |
-| `whoami` | Muestra tu nombre de usuario | `whoami` |
-| `ls` | Lista archivos y carpetas; `-l` muestra detalles y `-a` incluye los ocultos | `ls -la` o `ls -l Documentos` |
-| `cd carpeta` | Entra en una carpeta | `cd Documentos` |
-| `mkdir carpeta` | Crea una carpeta; `-p` también crea las carpetas superiores que falten | `mkdir -p ~/practicas-linux` |
-| `touch archivo` | Crea un archivo vacío si aún no existe | `touch notas.txt` |
-| `cp origen destino` | Copia archivos; para carpetas se suele añadir la opción `-r` | `cp notas.txt copia.txt` |
-| `mv origen destino` | Mueve un archivo o cambia su nombre | `mv copia.txt respaldo.txt` |
-| `rm archivo` | Borra un archivo; normalmente no lo manda a la papelera | `rm copia.txt` |
-| `cat archivo` | Muestra el contenido de un archivo de texto | `cat notas.txt` |
-| `less archivo` | Lee un archivo por páginas; pulsa `q` para salir | `less notas.txt` |
-| `head archivo` / `tail archivo` | Muestra el principio o el final de un archivo | `head notas.txt` |
-| `printf texto` | Imprime texto con formato | `printf 'Hola\n'` |
-| `clear` | Limpia la vista de la terminal | `clear` |
-| `man comando` | Abre el manual completo; pulsa `q` para salir | `man ls` |
-| `comando --help` | Muestra ayuda breve, si el comando la ofrece | `cp --help` |
-| `tldr comando` | Muestra ejemplos cortos de uso; es una guía comunitaria complementaria | `tldr tar` |
-| `grep texto archivo` | Busca texto dentro de un archivo | `grep "Linux" notas.txt` |
-| `find ruta -name patrón` | Busca archivos por nombre; las comillas dejan que `find` interprete el patrón | `find ~/Documentos -name "*.txt"` |
-| `df -h` | Muestra el espacio usado y libre en discos; `-h` usa unidades fáciles de leer | `df -h` |
-| `free -h` | Muestra el uso de memoria | `free -h` |
-| `uname -a` | Muestra información del núcleo y del equipo | `uname -a` |
-| `ip addr` | Muestra información de las conexiones de red | `ip addr` |
-| `ps` | Muestra procesos, es decir, programas que están ejecutándose | `ps` |
-| `history` | Muestra órdenes usadas recientemente | `history` |
-| `curl` / `wget` | Descargan datos de Internet y pueden guardarlos en un archivo | `curl -o pagina.html https://example.com` o `wget -O pagina.html https://example.com` |
-| `git` | Herramienta para guardar y consultar cambios en archivos de proyectos | `git --version` comprueba si está instalado |
+| Comando                         | Para qué sirve                                                                | Cómo se usa                                                                           |
+| ------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `pwd`                           | Muestra la carpeta actual                                                     | `pwd`                                                                                 |
+| `whoami`                        | Muestra tu nombre de usuario                                                  | `whoami`                                                                              |
+| `ls`                            | Lista archivos y carpetas; `-l` muestra detalles y `-a` incluye los ocultos   | `ls -la` o `ls -l Documentos`                                                         |
+| `cd carpeta`                    | Entra en una carpeta                                                          | `cd Documentos`                                                                       |
+| `mkdir carpeta`                 | Crea una carpeta; `-p` también crea las carpetas superiores que falten        | `mkdir -p ~/practicas-linux`                                                          |
+| `touch archivo`                 | Crea un archivo vacío si aún no existe                                        | `touch notas.txt`                                                                     |
+| `cp origen destino`             | Copia archivos; para carpetas se suele añadir la opción `-r`                  | `cp notas.txt copia.txt`                                                              |
+| `mv origen destino`             | Mueve un archivo o cambia su nombre                                           | `mv copia.txt respaldo.txt`                                                           |
+| `rm archivo`                    | Borra un archivo; normalmente no lo manda a la papelera                       | `rm copia.txt`                                                                        |
+| `cat archivo`                   | Muestra el contenido de un archivo de texto                                   | `cat notas.txt`                                                                       |
+| `less archivo`                  | Lee un archivo por páginas; pulsa `q` para salir                              | `less notas.txt`                                                                      |
+| `head archivo` / `tail archivo` | Muestra el principio o el final de un archivo                                 | `head notas.txt`                                                                      |
+| `printf texto`                  | Imprime texto con formato                                                     | `printf 'Hola\n'`                                                                     |
+| `clear`                         | Limpia la vista de la terminal                                                | `clear`                                                                               |
+| `man comando`                   | Abre el manual completo; pulsa `q` para salir                                 | `man ls`                                                                              |
+| `comando --help`                | Muestra ayuda breve, si el comando la ofrece                                  | `cp --help`                                                                           |
+| `tldr comando`                  | Muestra ejemplos cortos de uso; es una guía comunitaria complementaria        | `tldr tar`                                                                            |
+| `grep texto archivo`            | Busca texto dentro de un archivo                                              | `grep "Linux" notas.txt`                                                              |
+| `find ruta -name patrón`        | Busca archivos por nombre; las comillas dejan que `find` interprete el patrón | `find ~/Documentos -name "*.txt"`                                                     |
+| `df -h`                         | Muestra el espacio usado y libre en discos; `-h` usa unidades fáciles de leer | `df -h`                                                                               |
+| `free -h`                       | Muestra el uso de memoria                                                     | `free -h`                                                                             |
+| `uname -a`                      | Muestra información del núcleo y del equipo                                   | `uname -a`                                                                            |
+| `ip addr`                       | Muestra información de las conexiones de red                                  | `ip addr`                                                                             |
+| `ps`                            | Muestra procesos, es decir, programas que están ejecutándose                  | `ps`                                                                                  |
+| `history`                       | Muestra órdenes usadas recientemente                                          | `history`                                                                             |
+| `curl` / `wget`                 | Descargan datos de Internet y pueden guardarlos en un archivo                 | `curl -o pagina.html https://example.com` o `wget -O pagina.html https://example.com` |
+| `git`                           | Herramienta para guardar y consultar cambios en archivos de proyectos         | `git --version` comprueba si está instalado                                           |
 
 ### Instalar y actualizar según la distribución
 
@@ -172,26 +172,26 @@ actualización de programas.
 
 **Debian, Ubuntu y Linux Mint (APT)**
 
-| Comando | Para qué sirve |
-| --- | --- |
-| `sudo apt update` | Actualiza la lista de programas disponibles |
-| `sudo apt upgrade` | Actualiza los programas instalados |
-| `sudo apt install nombre-del-paquete` | Instala un programa |
+| Comando                               | Para qué sirve                              |
+| ------------------------------------- | ------------------------------------------- |
+| `sudo apt update`                     | Actualiza la lista de programas disponibles |
+| `sudo apt upgrade`                    | Actualiza los programas instalados          |
+| `sudo apt install nombre-del-paquete` | Instala un programa                         |
 
 **Fedora (DNF)**
 
-| Comando | Para qué sirve |
-| --- | --- |
-| `sudo dnf upgrade` | Actualiza los programas instalados |
-| `sudo dnf install nombre-del-paquete` | Instala un programa |
+| Comando                               | Para qué sirve                     |
+| ------------------------------------- | ---------------------------------- |
+| `sudo dnf upgrade`                    | Actualiza los programas instalados |
+| `sudo dnf install nombre-del-paquete` | Instala un programa                |
 
 **Arch Linux (`pacman`)**
 
-| Comando | Para qué sirve |
-| --- | --- |
-| `sudo pacman -Syu` | Sincroniza la información de paquetes y actualiza el sistema |
-| `sudo pacman -S nombre-del-paquete` | Instala un programa |
-| `sudo pacman -S tldr` | Instala el cliente de ejemplos `tldr` |
+| Comando                             | Para qué sirve                                               |
+| ----------------------------------- | ------------------------------------------------------------ |
+| `sudo pacman -Syu`                  | Sincroniza la información de paquetes y actualiza el sistema |
+| `sudo pacman -S nombre-del-paquete` | Instala un programa                                          |
+| `sudo pacman -S tldr`               | Instala el cliente de ejemplos `tldr`                        |
 
 En cualquier distribución, `sudo comando` ejecuta la orden con permisos de
 administración. Úsalo solo cuando entiendas qué hace la orden.

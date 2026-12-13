@@ -57,13 +57,13 @@ Las instrucciones suelen agruparse por la tarea que realizan. La clasificación
 exacta varía entre referencias y sistemas, pero estas categorías ayudan a
 ubicar sus funciones:
 
-| Familia | Nombre habitual | Para qué sirve | Instrucciones representativas |
-| --- | --- | --- | --- |
-| DQL | Lenguaje de consulta de datos | Leer datos | `SELECT` |
-| DML | Lenguaje de manipulación de datos | Insertar, cambiar y borrar filas | `INSERT`, `UPDATE`, `DELETE`, `MERGE` |
-| DDL | Lenguaje de definición de datos | Crear y modificar objetos de la base de datos | `CREATE`, `ALTER`, `DROP`, `TRUNCATE` |
-| DCL | Lenguaje de control de datos | Administrar privilegios de acceso | `GRANT`, `REVOKE` |
-| TCL | Lenguaje de control de transacciones | Confirmar o revertir cambios | `COMMIT`, `ROLLBACK`, `SAVEPOINT` |
+| Familia | Nombre habitual                      | Para qué sirve                                | Instrucciones representativas         |
+| ------- | ------------------------------------ | --------------------------------------------- | ------------------------------------- |
+| DQL     | Lenguaje de consulta de datos        | Leer datos                                    | `SELECT`                              |
+| DML     | Lenguaje de manipulación de datos    | Insertar, cambiar y borrar filas              | `INSERT`, `UPDATE`, `DELETE`, `MERGE` |
+| DDL     | Lenguaje de definición de datos      | Crear y modificar objetos de la base de datos | `CREATE`, `ALTER`, `DROP`, `TRUNCATE` |
+| DCL     | Lenguaje de control de datos         | Administrar privilegios de acceso             | `GRANT`, `REVOKE`                     |
+| TCL     | Lenguaje de control de transacciones | Confirmar o revertir cambios                  | `COMMIT`, `ROLLBACK`, `SAVEPOINT`     |
 
 Algunos sistemas no usan estas etiquetas de forma idéntica y pueden ofrecer
 comandos adicionales.
@@ -80,18 +80,18 @@ comandos adicionales.
 
 Tipos habituales —con nombres que pueden variar por motor—:
 
-| Tipo | Uso habitual | Ejemplo |
-| --- | --- | --- |
-| `INTEGER` | Números enteros | `cantidad` |
-| `DECIMAL(10, 2)` | Valores decimales exactos, como dinero | `precio` |
-| `VARCHAR(100)` | Texto de longitud limitada | `nombre` |
-| `TEXT` | Texto más largo | `descripcion` |
-| `DATE` | Una fecha | `fecha_pedido` |
-| `TIME` / `TIMESTAMP` | Una hora / fecha y hora | `hora_inicio`, `creado_en` |
-| `BOOLEAN` | Verdadero o falso, si el motor lo admite | `activo` |
-| `BINARY` / `BLOB` | Datos binarios, como bytes de un archivo | `contenido` |
-| `JSON` | Datos estructurados en formato JSON, cuando el motor lo admite | `metadatos` |
-| `UUID` | Identificador universal, disponible según el motor | `public_id` |
+| Tipo                 | Uso habitual                                                   | Ejemplo                    |
+| -------------------- | -------------------------------------------------------------- | -------------------------- |
+| `INTEGER`            | Números enteros                                                | `cantidad`                 |
+| `DECIMAL(10, 2)`     | Valores decimales exactos, como dinero                         | `precio`                   |
+| `VARCHAR(100)`       | Texto de longitud limitada                                     | `nombre`                   |
+| `TEXT`               | Texto más largo                                                | `descripcion`              |
+| `DATE`               | Una fecha                                                      | `fecha_pedido`             |
+| `TIME` / `TIMESTAMP` | Una hora / fecha y hora                                        | `hora_inicio`, `creado_en` |
+| `BOOLEAN`            | Verdadero o falso, si el motor lo admite                       | `activo`                   |
+| `BINARY` / `BLOB`    | Datos binarios, como bytes de un archivo                       | `contenido`                |
+| `JSON`               | Datos estructurados en formato JSON, cuando el motor lo admite | `metadatos`                |
+| `UUID`               | Identificador universal, disponible según el motor             | `public_id`                |
 
 Para importes monetarios suele convenir `DECIMAL` en lugar de `FLOAT`, porque
 los números de coma flotante pueden producir pequeños errores de redondeo.
@@ -147,16 +147,16 @@ LIMIT 5;
 
 Operadores frecuentes:
 
-| Operador | Significado | Ejemplo |
-| --- | --- | --- |
-| `=` / `<>` | Igual / distinto | `estado <> 'cancelado'` |
-| `>` / `<` | Mayor / menor | `precio > 20` |
-| `>=` / `<=` | Mayor o igual / menor o igual | `cantidad >= 2` |
-| `AND` / `OR` | Deben cumplirse ambas condiciones / basta una | `activo = TRUE AND precio < 50` |
-| `NOT` | Niega una condición | `NOT (estado = 'cancelado')` |
-| `IN (...)` | Coincide con algún valor de una lista | `estado IN ('nuevo', 'enviado')` |
-| `BETWEEN ... AND ...` | Está dentro de un rango, incluidos los extremos | `precio BETWEEN 5 AND 20` |
-| `LIKE` | Busca un patrón de texto; `%` representa cualquier secuencia y `_` un carácter | `nombre LIKE 'A%'` |
+| Operador              | Significado                                                                    | Ejemplo                          |
+| --------------------- | ------------------------------------------------------------------------------ | -------------------------------- |
+| `=` / `<>`            | Igual / distinto                                                               | `estado <> 'cancelado'`          |
+| `>` / `<`             | Mayor / menor                                                                  | `precio > 20`                    |
+| `>=` / `<=`           | Mayor o igual / menor o igual                                                  | `cantidad >= 2`                  |
+| `AND` / `OR`          | Deben cumplirse ambas condiciones / basta una                                  | `activo = TRUE AND precio < 50`  |
+| `NOT`                 | Niega una condición                                                            | `NOT (estado = 'cancelado')`     |
+| `IN (...)`            | Coincide con algún valor de una lista                                          | `estado IN ('nuevo', 'enviado')` |
+| `BETWEEN ... AND ...` | Está dentro de un rango, incluidos los extremos                                | `precio BETWEEN 5 AND 20`        |
+| `LIKE`                | Busca un patrón de texto; `%` representa cualquier secuencia y `_` un carácter | `nombre LIKE 'A%'`               |
 
 Usa paréntesis cuando mezcles `AND` y `OR` para dejar claro el orden:
 
@@ -270,10 +270,10 @@ acelerar lecturas; exige mantener esos valores sincronizados.
 
 Además de crear tablas, SQL permite modificar o retirar objetos:
 
-| Instrucción | Función |
-| --- | --- |
-| `ALTER TABLE` | Añade, modifica o elimina columnas y restricciones |
-| `DROP TABLE` | Elimina la tabla y su estructura; puede borrar sus datos |
+| Instrucción      | Función                                                                                 |
+| ---------------- | --------------------------------------------------------------------------------------- |
+| `ALTER TABLE`    | Añade, modifica o elimina columnas y restricciones                                      |
+| `DROP TABLE`     | Elimina la tabla y su estructura; puede borrar sus datos                                |
 | `TRUNCATE TABLE` | Vacía una tabla de forma rápida; detalles y posibilidad de reversión dependen del motor |
 
 Estas instrucciones forman parte del lenguaje de definición de datos (DDL).
@@ -289,23 +289,23 @@ Consulta la documentación del motor antes de adaptar el esquema.
 
 Las funciones de agregado resumen varias filas:
 
-| Función | Resultado |
-| --- | --- |
-| `COUNT(*)` | Número de filas |
-| `SUM(columna)` | Suma de valores |
-| `AVG(columna)` | Promedio |
+| Función                         | Resultado             |
+| ------------------------------- | --------------------- |
+| `COUNT(*)`                      | Número de filas       |
+| `SUM(columna)`                  | Suma de valores       |
+| `AVG(columna)`                  | Promedio              |
 | `MIN(columna)` / `MAX(columna)` | Valor mínimo / máximo |
 
 También hay funciones escalares, que devuelven un valor por cada fila o
 expresión:
 
-| Área | Funciones habituales | Uso |
-| --- | --- | --- |
-| Texto | `LOWER`, `UPPER`, `LENGTH`, `TRIM`, `SUBSTRING`, `CONCAT` | Cambiar mayúsculas, limpiar o combinar texto |
-| Números | `ABS`, `ROUND`, `CEILING`, `FLOOR` | Calcular valor absoluto o redondear |
-| Valores ausentes | `COALESCE`, `NULLIF` | Sustituir `NULL` o convertir un valor en `NULL` bajo una condición |
-| Conversión | `CAST` | Cambiar explícitamente el tipo de una expresión |
-| Fecha y hora | `CURRENT_DATE`, `CURRENT_TIMESTAMP`, funciones de suma y diferencia de fechas | Consultar o calcular fechas; la sintaxis varía por motor |
+| Área             | Funciones habituales                                                          | Uso                                                                |
+| ---------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Texto            | `LOWER`, `UPPER`, `LENGTH`, `TRIM`, `SUBSTRING`, `CONCAT`                     | Cambiar mayúsculas, limpiar o combinar texto                       |
+| Números          | `ABS`, `ROUND`, `CEILING`, `FLOOR`                                            | Calcular valor absoluto o redondear                                |
+| Valores ausentes | `COALESCE`, `NULLIF`                                                          | Sustituir `NULL` o convertir un valor en `NULL` bajo una condición |
+| Conversión       | `CAST`                                                                        | Cambiar explícitamente el tipo de una expresión                    |
+| Fecha y hora     | `CURRENT_DATE`, `CURRENT_TIMESTAMP`, funciones de suma y diferencia de fechas | Consultar o calcular fechas; la sintaxis varía por motor           |
 
 Los nombres, argumentos y resultados de algunas funciones cambian entre
 sistemas gestores.
@@ -609,27 +609,27 @@ líneas. `COALESCE` convierte en cero el total de clientes sin ventas.
 
 ## 14. Áreas relacionadas y glosario
 
-| Término | Significado |
-| --- | --- |
-| `SELECT` | Leer datos |
-| `INSERT` | Añadir filas |
-| `UPDATE` | Cambiar datos existentes |
-| `DELETE` | Borrar filas |
-| `WHERE` | Filtrar filas |
-| `ORDER BY` | Ordenar resultados |
-| `GROUP BY` | Agrupar filas para resumirlas |
-| `HAVING` | Filtrar grupos |
-| `UNION` | Combinar resultados de consultas compatibles |
-| `CASE` | Elegir un resultado según condiciones |
-| `GRANT` / `REVOKE` | Conceder / retirar privilegios |
-| `JOIN` | Combinar tablas relacionadas |
-| `OVER` | Aplicar una función de ventana sobre filas relacionadas |
-| `PRIMARY KEY` | Identificador único de cada fila |
-| `FOREIGN KEY` | Referencia a una fila de otra tabla |
-| `NULL` | Valor ausente o desconocido |
-| Transacción | Grupo de operaciones que se confirma o revierte como unidad |
-| Índice | Estructura que puede acelerar ciertas búsquedas |
-| Vista | Consulta guardada con un nombre |
+| Término            | Significado                                                 |
+| ------------------ | ----------------------------------------------------------- |
+| `SELECT`           | Leer datos                                                  |
+| `INSERT`           | Añadir filas                                                |
+| `UPDATE`           | Cambiar datos existentes                                    |
+| `DELETE`           | Borrar filas                                                |
+| `WHERE`            | Filtrar filas                                               |
+| `ORDER BY`         | Ordenar resultados                                          |
+| `GROUP BY`         | Agrupar filas para resumirlas                               |
+| `HAVING`           | Filtrar grupos                                              |
+| `UNION`            | Combinar resultados de consultas compatibles                |
+| `CASE`             | Elegir un resultado según condiciones                       |
+| `GRANT` / `REVOKE` | Conceder / retirar privilegios                              |
+| `JOIN`             | Combinar tablas relacionadas                                |
+| `OVER`             | Aplicar una función de ventana sobre filas relacionadas     |
+| `PRIMARY KEY`      | Identificador único de cada fila                            |
+| `FOREIGN KEY`      | Referencia a una fila de otra tabla                         |
+| `NULL`             | Valor ausente o desconocido                                 |
+| Transacción        | Grupo de operaciones que se confirma o revierte como unidad |
+| Índice             | Estructura que puede acelerar ciertas búsquedas             |
+| Vista              | Consulta guardada con un nombre                             |
 
 ### Recursos oficiales
 

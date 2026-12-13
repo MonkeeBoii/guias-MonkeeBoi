@@ -122,13 +122,13 @@ ejecutar un comando llamado `nombre`.
 
 Al ejecutar `./saludo.sh Ana`, el primer argumento se lee con `$1`.
 
-| Variable | Significado |
-| --- | --- |
-| `$0` | Nombre o ruta con que se ejecutó el script. |
-| `$1`, `$2`, ... | Primer argumento, segundo argumento, etc. |
-| `$#` | Cantidad de argumentos. |
-| `"$@"` | Todos los argumentos, conservando cada uno por separado. |
-| `$?` | Código de salida del último comando. |
+| Variable        | Significado                                              |
+| --------------- | -------------------------------------------------------- |
+| `$0`            | Nombre o ruta con que se ejecutó el script.              |
+| `$1`, `$2`, ... | Primer argumento, segundo argumento, etc.                |
+| `$#`            | Cantidad de argumentos.                                  |
+| `"$@"`          | Todos los argumentos, conservando cada uno por separado. |
+| `$?`            | Código de salida del último comando.                     |
 
 Ejemplo completo `saludo.sh`:
 
@@ -275,13 +275,13 @@ printf 'rojo\nverde\nazul\n' | sort
 
 Redirecciones habituales:
 
-| Operador | Efecto |
-| --- | --- |
-| `>` | Escribe la salida y reemplaza el contenido del destino. |
-| `>>` | Añade la salida al final del archivo destino. |
-| `<` | Lee la entrada desde un archivo. |
-| `2>` | Escribe los errores en un archivo. |
-| `2>&1` | Envía los errores al mismo destino que la salida normal. |
+| Operador | Efecto                                                   |
+| -------- | -------------------------------------------------------- |
+| `>`      | Escribe la salida y reemplaza el contenido del destino.  |
+| `>>`     | Añade la salida al final del archivo destino.            |
+| `<`      | Lee la entrada desde un archivo.                         |
+| `2>`     | Escribe los errores en un archivo.                       |
+| `2>&1`   | Envía los errores al mismo destino que la salida normal. |
 
 **Atención:** `>` puede reemplazar un archivo existente. Practica con
 archivos nuevos dentro de tu carpeta de ejercicios.
@@ -293,21 +293,21 @@ wc ejemplo.txt
 
 ## 9. Símbolos básicos
 
-| Símbolo | Para qué sirve | Ejemplo |
-| --- | --- | --- |
-| `#` | Comentario; al inicio también puede declarar el intérprete (`#!`). | `# nota` |
-| `$` | Expandir una variable o parámetro. | `"$nombre"`, `$1` |
-| `${...}` | Delimitar una variable. | `${nombre}` |
-| `"..."` | Permitir expansiones y conservar espacios. | `"$ruta"` |
-| `'...'` | Mantener el texto literalmente. | `'$nombre'` |
-| `;` | Separar comandos en una misma línea. | `pwd; date` |
-| `&&` | Ejecutar el segundo comando solo si el primero tuvo éxito. | `mkdir nueva && cd nueva` |
-| `\|\|` | Ejecutar el segundo comando solo si el primero falló. | `comprobar \|\| printf 'Falló\n'` |
-| `\|` | Pasar la salida de un comando al siguiente. | `printf 'b\\na\\n' \| sort` |
-| `>` / `>>` | Reemplazar archivo destino o añadir al final. | `printf 'hola\n' > salida.txt` |
-| `$(...)` | Capturar la salida de un comando. | `hoy="$(date +%F)"` |
-| `[[ ... ]]` | Evaluar una condición de Bash. | `[[ -f "$ruta" ]]` |
-| `(( ... ))` | Evaluar una operación aritmética. | `((contador += 1))` |
+| Símbolo     | Para qué sirve                                                     | Ejemplo                           |
+| ----------- | ------------------------------------------------------------------ | --------------------------------- |
+| `#`         | Comentario; al inicio también puede declarar el intérprete (`#!`). | `# nota`                          |
+| `$`         | Expandir una variable o parámetro.                                 | `"$nombre"`, `$1`                 |
+| `${...}`    | Delimitar una variable.                                            | `${nombre}`                       |
+| `"..."`     | Permitir expansiones y conservar espacios.                         | `"$ruta"`                         |
+| `'...'`     | Mantener el texto literalmente.                                    | `'$nombre'`                       |
+| `;`         | Separar comandos en una misma línea.                               | `pwd; date`                       |
+| `&&`        | Ejecutar el segundo comando solo si el primero tuvo éxito.         | `mkdir nueva && cd nueva`         |
+| `\|\|`      | Ejecutar el segundo comando solo si el primero falló.              | `comprobar \|\| printf 'Falló\n'` |
+| `\|`        | Pasar la salida de un comando al siguiente.                        | `printf 'b\\na\\n' \| sort`       |
+| `>` / `>>`  | Reemplazar archivo destino o añadir al final.                      | `printf 'hola\n' > salida.txt`    |
+| `$(...)`    | Capturar la salida de un comando.                                  | `hoy="$(date +%F)"`               |
+| `[[ ... ]]` | Evaluar una condición de Bash.                                     | `[[ -f "$ruta" ]]`                |
+| `(( ... ))` | Evaluar una operación aritmética.                                  | `((contador += 1))`               |
 
 `&&` y `||` conectan comandos. Un `&` al final puede lanzar un proceso en
 segundo plano; `|` crea una tubería.
