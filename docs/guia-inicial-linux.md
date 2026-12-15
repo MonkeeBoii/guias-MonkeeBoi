@@ -163,7 +163,31 @@ o borrar archivos.
 | `curl` / `wget`                 | Descargan datos de Internet y pueden guardarlos en un archivo                 | `curl -o pagina.html https://example.com` o `wget -O pagina.html https://example.com` |
 | `git`                           | Herramienta para guardar y consultar cambios en archivos de proyectos         | `git --version` comprueba si está instalado                                           |
 
-### Instalar y actualizar según la distribución
+### Símbolos, opciones y atajos (no son comandos)
+
+| Símbolo u opción | Qué significa | Ejemplo |
+| --- | --- | --- |
+| `~` | Tu carpeta personal | `cd ~/Documentos` |
+| `/` | Separa nombres de carpetas; al principio indica una ruta absoluta | `/home/ana/Documentos` |
+| `.` / `..` | La carpeta actual / la carpeta superior | `cd ..` |
+| `*` | Sustituye cualquier cantidad de caracteres en un patrón de nombres | `ls *.txt` lista los archivos `.txt` |
+| `?` | Sustituye un carácter en un patrón de nombres | `ls foto?.jpg` puede encontrar `foto1.jpg` |
+| `>` | Envía la salida de un comando a un archivo y reemplaza lo que hubiera | `printf 'Hola\n' > saludo.txt` |
+| `>>` | Envía la salida al final de un archivo sin borrar lo anterior | `printf 'Otra línea\n' >> saludo.txt` |
+| `|` | Pasa la salida de un comando como entrada del siguiente (tubería) | `ls | grep ".txt"` |
+| `"texto"` | Mantiene los espacios como parte del mismo argumento y permite interpretar variables | `grep "Linux Mint" notas.txt` |
+| `'texto'` | Mantiene el texto literal; las variables no se expanden | `printf '%s\n' '$HOME'` |
+| `$variable` | Representa el valor de una variable del entorno o de la shell | `printf '%s\n' "$HOME"` muestra la ruta de tu carpeta personal |
+| `-r`, `-l`, `-a`, `-h`, `-p`, `-S`, `-y`, `-u` | Son opciones; su significado depende del comando. En Arch, `-S`, `-y` y `-u` se usan para sincronizar y actualizar paquetes | `mkdir -p practicas` o `pacman -Syu` |
+| **Tab** | Completa nombres de archivos y carpetas en muchas terminales | Escribe unas letras y pulsa **Tab** |
+
+Los patrones `*` y `?` suelen expandirse por la shell antes de ejecutar el
+comando. Entre comillas, normalmente se tratan como texto literal. `>` puede
+borrar el contenido anterior del archivo indicado, así que comprueba bien el
+nombre y la ruta. Al escribir la contraseña de administración quizá no
+aparezcan caracteres en pantalla.
+
+## 7. Instalar programas y actualizar el sistema
 
 Estos comandos cambian el sistema y pueden pedir la contraseña de
 administración. En Arch, no interrumpas una actualización a mitad. En Debian,
@@ -195,37 +219,6 @@ actualización de programas.
 
 En cualquier distribución, `sudo comando` ejecuta la orden con permisos de
 administración. Úsalo solo cuando entiendas qué hace la orden.
-
-### Símbolos, opciones y atajos (no son comandos)
-
-| Símbolo u opción | Qué significa | Ejemplo |
-| --- | --- | --- |
-| `~` | Tu carpeta personal | `cd ~/Documentos` |
-| `/` | Separa nombres de carpetas; al principio indica una ruta absoluta | `/home/ana/Documentos` |
-| `.` / `..` | La carpeta actual / la carpeta superior | `cd ..` |
-| `*` | Sustituye cualquier cantidad de caracteres en un patrón de nombres | `ls *.txt` lista los archivos `.txt` |
-| `?` | Sustituye un carácter en un patrón de nombres | `ls foto?.jpg` puede encontrar `foto1.jpg` |
-| `>` | Envía la salida de un comando a un archivo y reemplaza lo que hubiera | `printf 'Hola\n' > saludo.txt` |
-| `>>` | Envía la salida al final de un archivo sin borrar lo anterior | `printf 'Otra línea\n' >> saludo.txt` |
-| `|` | Pasa la salida de un comando como entrada del siguiente (tubería) | `ls | grep ".txt"` |
-| `"texto"` | Mantiene los espacios como parte del mismo argumento y permite interpretar variables | `grep "Linux Mint" notas.txt` |
-| `'texto'` | Mantiene el texto literal; las variables no se expanden | `printf '%s\n' '$HOME'` |
-| `$variable` | Representa el valor de una variable del entorno o de la shell | `printf '%s\n' "$HOME"` muestra la ruta de tu carpeta personal |
-| `-r`, `-l`, `-a`, `-h`, `-p`, `-S`, `-y`, `-u` | Son opciones; su significado depende del comando. En Arch, `-S`, `-y` y `-u` se usan para sincronizar y actualizar paquetes | `mkdir -p practicas` o `pacman -Syu` |
-| **Tab** | Completa nombres de archivos y carpetas en muchas terminales | Escribe unas letras y pulsa **Tab** |
-
-Los patrones `*` y `?` suelen expandirse por la shell antes de ejecutar el
-comando. Entre comillas, normalmente se tratan como texto literal. `>` puede
-borrar el contenido anterior del archivo indicado, así que comprueba bien el
-nombre y la ruta. Al escribir la contraseña de administración quizá no
-aparezcan caracteres en pantalla.
-
-## 7. Instalar programas y actualizar el sistema
-
-La mayoría de las distribuciones incluye una tienda gráfica de programas.
-Puedes usar las tablas anteriores para consultar comandos generales y los
-comandos de instalación de cada distribución. Prefiere la tienda gráfica o
-los repositorios oficiales y consulta la documentación de tu distribución.
 
 ## 8. Utilidades útiles al empezar
 
