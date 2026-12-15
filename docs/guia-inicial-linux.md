@@ -14,7 +14,9 @@ terminal. No hace falta experiencia previa.
 6. [Comandos y símbolos por sistema](#6-comandos-y-símbolos-por-sistema)
 7. [Instalar programas y actualizar el sistema](#7-instalar-programas-y-actualizar-el-sistema)
 8. [Utilidades útiles al empezar](#8-utilidades-útiles-al-empezar)
-9. [Glosario](#9-glosario)
+9. [Permisos y propiedad de archivos](#9-permisos-y-propiedad-de-archivos)
+10. [Glosario](#10-glosario)
+
 
 ---
 
@@ -243,7 +245,109 @@ Según lo que quieras hacer más adelante, podrías aprender Git para proyectos,
 un editor de código para programar o herramientas multimedia. Puedes
 añadirlas cuando las necesites, siempre desde una fuente fiable.
 
-## 9. Glosario
+## 9. Permisos y propiedad de archivos
+
+Linux guarda para cada archivo o carpeta quién es su **propietario** y a qué
+**grupo** pertenece. Los permisos se aplican a tres clases: el propietario
+(`u`, *user*), el grupo (`g`, *group*) y las demás personas usuarias (`o`,
+*others*). `a` (*all*) representa las tres clases.
+
+Los tres permisos básicos son:
+
+| Permiso                    | Archivo                                        | Carpeta                                                              |
+| -------------------------- | ---------------------------------------------- | -------------------------------------------------------------------- |
+| `r` (*read*, lectura)      | Leer su contenido                              | Ver los nombres que contiene                                         |
+| `w` (*write*, escritura)   | Modificar su contenido                         | Permite crear, borrar o renombrar nombres si también hay permiso `x` |
+| `x` (*execute*, ejecución) | Ejecutar el archivo si es un programa o script | Entrar o atravesar la carpeta para acceder a ella                    |
+
+### Ver y cambiar permisos
+
+`ls -l` muestra una cadena como `-rwxr-xr--`. El primer carácter indica el
+tipo de elemento (`-` archivo, `d` carpeta); los nueve siguientes son los
+permisos del propietario, del grupo y de las demás personas, en ese orden.
+
+`chmod` (*change mode*, cambiar modo) modifica permisos. Se puede usar con
+letras o con números octales:
+
+```bash
+chmod u+x script.sh       # añade ejecución al propietario
+chmod g-w notas.txt       # quita escritura al grupo
+chmod o=r lectura.txt     # deja solo lectura para las demás personas
+chmod u=rw,go=r informe.txt # propietario lee y escribe; grupo y demás leen
+chmod 755 script.sh       # rwx para propietario; r-x para grupo y demás
+chmod 644 informe.txt     # rw- para propietario; r-- para grupo y demás
+```
+
+En el modo simbólico, `+` añade permisos, `-` los quita y `=` establece
+exactamente los indicados. Se pueden combinar letras y clases, por ejemplo
+`chmod a+r archivo` añade lectura a todo el mundo.
+
+### Cómo se calculan los permisos octales
+
+En octal, cada dígito representa la suma de permisos para una clase. Los
+valores básicos son `r = 4`, `w = 2` y `x = 1`; un permiso ausente vale `0`.
+Se suman los valores deseados:
+
+| Dígito | Permisos                               | Cálculo     |
+| ------ | -------------------------------------- | ----------- |
+| `0`    | Ninguno (`---`)                        | `0`         |
+| `1`    | Ejecución (`--x`)                      | `1`         |
+| `2`    | Escritura (`-w-`)                      | `2`         |
+| `3`    | Escritura y ejecución (`-wx`)          | `2 + 1`     |
+| `4`    | Lectura (`r--`)                        | `4`         |
+| `5`    | Lectura y ejecución (`r-x`)            | `4 + 1`     |
+| `6`    | Lectura y escritura (`rw-`)            | `4 + 2`     |
+| `7`    | Lectura, escritura y ejecución (`rwx`) | `4 + 2 + 1` |
+
+Un modo de tres dígitos se escribe en el orden **propietario, grupo, demás**.
+Por eso `755` significa `rwxr-xr-x`: `7` (4+2+1) para el propietario y `5`
+(4+1) para cada una de las otras dos clases. `644` significa `rw-r--r--`.
+
+También existe un cuarto dígito inicial para permisos especiales: `4` activa
+*setuid*, `2` activa *setgid* y `1` activa el *sticky bit*. Se pueden sumar,
+por ejemplo `4755`; su efecto depende del tipo de archivo y del sistema, así
+que no suelen necesitarse en tareas iniciales.
+
+### Cambiar propietario o grupo
+
+`chown` (*change owner*, cambiar propietario) cambia el propietario y, si se
+indica, también el grupo. `chgrp` cambia solo el grupo. Normalmente hace falta
+`sudo` para asignar el archivo a otra persona:
+
+```bash
+sudo chown ana informe.txt
+sudo chown ana:desarrollo informe.txt
+sudo chgrp desarrollo informe.txt
+```
+
+`umask` controla qué permisos se quitan al crear archivos y carpetas nuevos:
+actúa como un filtro que los restringe, no como una orden que los concede.
+Por ejemplo, `umask 022` suele dejar los archivos nuevos con `644` (`rw-r--r--`)
+y las carpetas nuevas con `755` (`rwxr-xr-x`). `umask 077` los limita al
+propietario: normalmente `600` para archivos y `700` para carpetas. El
+programa que crea el elemento también puede pedir permisos más restrictivos.
+
+Al ejecutar `umask` sin valor, muestra la máscara actual. Al indicar un valor,
+como en `umask 022`, cambia la máscara de la sesión actual. No modifica los
+permisos de archivos ni carpetas que ya existen.
+
+```bash
+umask
+```
+
+La opción `-R` aplica el cambio de forma recursiva a una carpeta y su
+contenido. Úsala solo después de comprobar cuidadosamente la ruta, porque
+puede modificar muchos archivos:
+
+```bash
+sudo chown -R ana:desarrollo proyecto/
+```
+
+Cambiar permisos o propietario puede impedir el acceso a un archivo o
+debilitar su protección. Evita aplicar permisos recursivos o dar escritura a
+todo el mundo (`777`) sin una razón clara.
+
+## 10. Glosario
 
 - **Núcleo o kernel:** parte central que administra recursos y comunica el
   software con el hardware. *Kernel* es la palabra inglesa que suele usarse
@@ -267,3 +371,69 @@ añadirlas cuando las necesites, siempre desde una fuente fiable.
 - **Redirección:** enviar el resultado de un comando a un archivo u otro
   destino, en vez de mostrarlo en pantalla.
 - **Proceso:** programa que está ejecutándose en ese momento.
+- **Argumento:** dato que se entrega a un comando para que trabaje con él,
+  como el nombre de un archivo.
+- **APT, DNF y pacman:** gestores de paquetes usados, respectivamente, por
+  Debian/Ubuntu/Mint, Fedora y Arch Linux.
+- **Biblioteca:** conjunto de funciones que otros programas pueden reutilizar.
+- **Cargador de arranque:** programa que inicia el sistema operativo al
+  encender el equipo.
+- **Código abierto:** forma de distribuir software cuyo código puede
+  consultarse y, según su licencia, modificarse y compartirse.
+- **Software libre:** software cuyas licencias permiten usarlo, estudiarlo,
+  modificarlo y compartirlo, respetando sus condiciones.
+- **Comando:** programa u orden que realiza una tarea en la terminal.
+- **Entorno gráfico o interfaz gráfica:** parte visual del sistema que se
+  maneja con ventanas, iconos, menús y botones.
+- **Gestor de ventanas:** componente del escritorio que coloca y organiza las
+  ventanas abiertas.
+- **Gestor de paquetes:** herramienta que instala, actualiza y elimina
+  programas desde los repositorios de una distribución.
+- **Grupo:** conjunto de usuarios que comparte permisos sobre archivos.
+- **Máquina virtual:** ordenador simulado mediante software que funciona
+  dentro de otro ordenador.
+- **Máscara `umask`:** filtro que quita permisos al crear archivos y carpetas;
+  por ejemplo, `022` suele producir archivos `644` y carpetas `755`.
+- **Modo simbólico:** forma de indicar permisos con letras y operadores,
+  como `u+x` o `go=r`.
+- **Modo octal:** forma numérica de representar permisos; usa los valores del
+  0 al 7 para cada clase de usuario.
+- **Opción:** modificador de un comando que cambia cómo se ejecuta, como `-l`
+  en `ls -l`.
+- **Propietario:** usuario al que pertenece un archivo o carpeta.
+- **Ruta absoluta:** dirección completa que comienza desde la raíz del
+  sistema, indicada por `/`.
+- **Ruta relativa:** dirección interpretada desde la carpeta actual.
+- **Raíz del sistema:** nivel más alto de la estructura de carpetas, escrito
+  como `/`.
+- **`chmod`:** comando que cambia los permisos de archivos y carpetas.
+- **`chgrp`:** comando que cambia el grupo propietario de un archivo o carpeta.
+- **`chown`:** comando que cambia el propietario y, opcionalmente, el grupo.
+- **`sudo`:** herramienta que permite ejecutar un comando con permisos de
+  administración.
+- **`umask`:** comando que muestra o cambia la máscara de la sesión actual;
+  solo afecta los permisos de elementos nuevos.
+- **Permisos especiales:** bits adicionales de permisos; *setuid*, *setgid* y
+  *sticky bit* modifican ciertos comportamientos de ejecución o acceso.
+- **`setuid`:** permiso especial que puede hacer que un programa se ejecute
+  con la identidad de su propietario.
+- **`setgid`:** permiso especial que puede hacer que un programa use la
+  identidad de grupo del archivo; en carpetas también afecta al grupo de
+  elementos creados dentro.
+- **Sticky bit:** permiso especial usado habitualmente en carpetas compartidas
+  para limitar quién puede borrar o renombrar los archivos de otras personas.
+- **Recursivo (`-R`):** operación que se aplica a una carpeta y también a los
+  elementos que contiene, incluidos los que están en subcarpetas.
+- **`r`, `w`, `x`:** letras que representan lectura (*read*), escritura
+  (*write*) y ejecución o acceso (*execute*), respectivamente.
+- **Octal:** sistema de numeración de base ocho, con dígitos del 0 al 7.
+- **Usuario administrador:** cuenta con permisos para cambiar partes
+  protegidas del sistema.
+- **Servicio:** programa que funciona en segundo plano para ofrecer una tarea,
+  como conexión de red o audio.
+- **Servidor:** ordenador o programa que ofrece datos o servicios a otros
+  ordenadores o programas.
+- **Sistema operativo:** software principal que administra los recursos del
+  equipo y permite ejecutar aplicaciones.
+- **Superordenador:** ordenador de gran capacidad diseñado para cálculos muy
+  exigentes.
